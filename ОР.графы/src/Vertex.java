@@ -1,0 +1,35 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class Vertex<T> {
+    private final T value;
+    private final List<Vertex<T>> adjacent = new ArrayList<>();
+
+    public Vertex(T value) {
+        this.value = value;
+    }
+
+    public List<Vertex<T>> getAdjacent() {
+        return adjacent;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        Vertex<?> otherVertex = (Vertex<?>) o;
+        return value.equals(otherVertex.value);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(value);
+    }
+}
+
